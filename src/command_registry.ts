@@ -1,6 +1,8 @@
-import type { CLICommand } from "./command.js";
 import { commandHelp } from "./command_help.js";
+import { commandMap } from "./command_map.js";
+import { commandMapb } from "./command_mapb.js";
 import { commandExit } from "./commnd_exit.js";
+import { CLICommand } from "./state.js";
 
 export function getCommands(): Record<string, CLICommand> {
   return {
@@ -11,8 +13,19 @@ export function getCommands(): Record<string, CLICommand> {
     },
     help: {
       name: "help",
-      description: "Desplay a help message",
+      description: "Display a help message desplay",
       callback: commandHelp,
+    },
+    map: {
+      name: "map",
+      description:
+        "Displays the names of 20 location areas in the Pokemon world.",
+      callback: commandMap,
+    },
+    mapb: {
+      name: "mapb",
+      description: "Displays the previous 20 locations.",
+      callback: commandMapb,
     },
   };
 }
