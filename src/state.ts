@@ -5,11 +5,11 @@ import { PokeAPI } from "./pokeapi.js";
 export type CLICommand = {
   name: string;
   description: string;
-  callback: (state: State) => Promise<void>;
+  callback: (state: State, ...args: string[]) => Promise<void>;
 };
 
 export type State = {
-  RLInterface: Interface;
+  rl: Interface;
   commands: Record<string, CLICommand>;
   pokeAPI: PokeAPI;
   nextLocationsURL: string | null;
@@ -22,11 +22,11 @@ export function initState(): State {
   const rl = createInterface({
     input: process.stdin,
     output: process.stdout,
-    prompt: "Pokedex >",
+    prompt: "Pokedex > ",
   });
 
   return {
-    RLInterface: rl,
+    rl: rl,
     commands: commands,
     pokeAPI: new PokeAPI(),
     nextLocationsURL: null,

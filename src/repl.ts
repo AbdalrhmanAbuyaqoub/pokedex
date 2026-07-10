@@ -7,23 +7,24 @@ export function cleanInput(input: string): string[] {
 }
 
 export async function startREPL(state: State) {
-  state.RLInterface.prompt();
+  state.rl.prompt();
 
-  state.RLInterface.on("line", async (input) => {
+  state.rl.on("line", async (input) => {
     const words = cleanInput(input);
 
     if (words.length === 0) {
-      state.RLInterface.prompt();
+      state.rl.prompt();
       return;
     }
 
     const commandName = words[0];
+    const args = words.slice(1);
 
     const command = state.commands[commandName];
 
     if (command) {
       try {
-        await command.callback(state);
+        await command.callback(state, ...args);
       } catch (err) {
         console.log(err instanceof Error ? err.message : err);
       }
@@ -33,6 +34,6 @@ export async function startREPL(state: State) {
 
     console.log();
 
-    state.RLInterface.prompt();
+    state.rl.prompt();
   });
 }

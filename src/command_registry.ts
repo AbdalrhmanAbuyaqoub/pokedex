@@ -1,3 +1,4 @@
+import { commandExplore } from "./command_explore.js";
 import { commandHelp } from "./command_help.js";
 import { commandMap } from "./command_map.js";
 import { commandMapb } from "./command_mapb.js";
@@ -26,6 +27,12 @@ export function getCommands(): Record<string, CLICommand> {
       name: "mapb",
       description: "Displays the previous 20 locations.",
       callback: commandMapb,
+    },
+    explore: {
+      name: "explore",
+      description:
+        "Displays a list of all the Pokémon in a given location area by name.",
+      callback: commandExplore,
     },
   };
 }
