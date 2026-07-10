@@ -4,6 +4,9 @@ export async function commandCatch(
   state: State,
   ...args: string[]
 ): Promise<void> {
+  if (args.length !== 1) {
+    throw new Error("you must provide a pokemon name");
+  }
   const pokeName = args[0];
 
   console.log(`Throwing a Pokeball at ${pokeName}...`);

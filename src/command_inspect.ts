@@ -4,6 +4,9 @@ export async function commandInspect(
   state: State,
   ...args: string[]
 ): Promise<void> {
+  if (args.length !== 1) {
+    throw new Error("you must provide a pokemon name");
+  }
   const pokeName = args[0];
   const pokemon = state.pokedex[pokeName];
 
