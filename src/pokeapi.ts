@@ -39,7 +39,25 @@ export class PokeAPI {
 
     const response = await fetch(url);
     if (!response.ok) {
-      throw new Error(`Failed to fetch location: ${response.status}`);
+      throw new Error(`Request failed with status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    this.#cache.add(url, data);
+    return data;
+  }
+
+  async fetchPokeInfo(pokeName: string): Promise<Pokemon> {
+    const url = `${PokeAPI.baseURL}/pokemon/${pokeName}`;
+
+    const cached = this.#cache.get<Pokemon>(url);
+    if (cached) {
+      return cached;
+    }
+
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Request failed with status: ${response.status}`);
     }
 
     const data = await response.json();
@@ -64,4 +82,11 @@ export type Location = {
 export type item = {
   name: string;
   url: string;
+};
+
+export type Pokemon = {
+  id: number;
+  name: string;
+  base_experience: number;
+  location_area_encounters: string;
 };
