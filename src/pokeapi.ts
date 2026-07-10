@@ -69,17 +69,18 @@ export class PokeAPI {
 export type ShallowLocations = {
   next: string | null;
   previous: string | null;
-  results: item[];
+  results: Item[];
 };
 
 export type Location = {
   id: number;
   name: string;
   pokemon_encounters: {
-    pokemon: item;
+    pokemon: Item;
   }[];
 };
-export type item = {
+
+export type Item = {
   name: string;
   url: string;
 };
@@ -89,4 +90,14 @@ export type Pokemon = {
   name: string;
   base_experience: number;
   location_area_encounters: string;
+  height: number;
+  weight: number;
+  stats: {
+    stat: Item;
+    base_stat: number;
+  }[];
+  types: {
+    slot: number;
+    type: Item;
+  }[];
 };
